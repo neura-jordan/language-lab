@@ -1,0 +1,3 @@
+radius 2 [{'degree': 1, 'evaluated': 15, 'peak': 1, 'accepted': 0}, {'degree': 2, 'evaluated': 210, 'peak': 4, 'accepted': 6}] constraints 3
+test {'n': 4, 'repeated': 4, 'worst': 8, 'total': 124} random {'n': 4, 'repeated': 0, 'worst': 0, 'total': 10} balanced 6 4
+radius 3 [{'degree': 1, 'evaluated': 45, 'peak': 1, 'accepted': 0}, {'degree': 2, 'evaluated': 1485, 'peak': 4, 'accepted': 31}] constraints 1

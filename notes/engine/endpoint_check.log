@@ -1,0 +1,6 @@
+integer 20
+integer 40
+integer 60
+integer 80
+integer 100
+Verified all reduced determinant polynomials for 2 <= n <= 300

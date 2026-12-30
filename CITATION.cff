@@ -2,13 +2,15 @@ cff-version: 1.2.0
 message: "Please cite the relevant working paper and the exact repository revision used for replication."
 title: "Language Lab: computational mathematics working papers and replication data"
 type: software
-version: "1.0"
-date-released: "2026-12-29"
+version: "1.1"
+date-released: "2026-12-30"
 authors:
   - name: "Language Lab"
 url: "https://language-lab-research.airjordan.chatgpt.site/"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
+  - random sequential adsorption
+  - Navier-Stokes
   - Collatz
   - symbolic regression
   - reproducibility

@@ -26,7 +26,7 @@ def manifest(folder):
         require(actual == digest, f"Changed file {rel}")
     require((folder / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes(),
             f"Different license in {folder.name}")
-    require(len(seen) == (85 if folder == COLLATZ else 121), "Incomplete manifest")
+    require(len(seen) == {"collatz": 85, "equations": 121, "notes": 70}[folder.name], "Incomplete manifest")
     print(f"{folder.name} • {len(seen)} recorded file digests match")
 
 
@@ -93,7 +93,31 @@ def equations():
     require(exact[1][0] == 499_999 and exact[0][16] == 1, "Transfer or exclusive count")
 
 
+def check_notes():
+    papers = ROOT / "notes"
+    cert = (papers / "independent/certificates.out").read_text().splitlines()
+    counts = [tuple(map(int, line.split())) for line in cert]
+    require(counts == [(n, (n-2)//3) for n in range(2,301)], "Root count table")
+    challenge = list(rows(papers / "engine/challenge.csv"))
+    paired = [r for r in challenge if r["substitute"]]
+    result = (len(challenge), len(paired), sum(int(r["score"]) >= 2 for r in paired),
+              sum(int(r["alternative_score"]) >= 2 for r in paired))
+    require(result == (530,529,529,154), "Matched comparisons")
+    audit = list(rows(papers / "collatz/full.csv"))
+    require(len(audit) == 50 and audit[-1]["length"] == "TOTAL", "Group count")
+    for key in ("prefixes","suffixes","words","same_bin","next_bin","count"):
+        require(sum(int(r[key]) for r in audit[:-1]) == int(audit[-1][key]), "Audit column")
+    require(all(int(r["prefixes"])*int(r["suffixes"]) == int(r["words"])
+                and int(r["same_bin"])+int(r["next_bin"]) == int(r["count"])
+                for r in audit[:-1]), "Group totals")
+    require(int(audit[-1]["count"]) == 1_820_181_220, "Third enumeration")
+    print("Parking • 299 lengths, 99 reversals at 300 seats, matched counts 529 and 154")
+    print("First-event filter • 49 groups, 1,820,181,220 starts")
+
+
 if __name__ == "__main__":
+    manifest(ROOT / "notes")
+    check_notes()
     manifest(COLLATZ)
     manifest(EQUATIONS)
     orbit()

@@ -1,0 +1,6 @@
+'Fluid.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fluid.input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fluid.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fluid.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fluid.slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fluid.sink' depends on axioms: [propext, Classical.choice, Quot.sound]

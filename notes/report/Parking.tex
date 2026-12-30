@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\Number}{04}
+\newcommand{\PaperTitle}{Repeated sign reversals in random greedy parking}
+\newcommand{\Running}{Probability and combinatorics}
+\usepackage{paper}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\begin{document}
+\startpaper{Repeated sign reversals in\\random greedy parking}{A discovery experiment and two proposed theorems}
+Imagine a row of seats. Visit them in a uniformly random order. Take a seat if neither neighbor is taken. Record whether the first and last seats are occupied. Give each completed visit order a weight $x^M$, where $M$ is the number of occupied seats, and normalize. Increasing $x$ from near zero to one gradually removes a preference for sparse rows.
+
+\boxnote{\textbf{How often can the two ends change from positively to negatively correlated, or back?} In a row of $n$ seats, the number of reversals grows like $n/3$. At $n=300$ there are exactly 99. The proof of the limiting law and the finite calculation use different arguments.}
+
+\sub{A five-seat example}
+For $n=5$ the covariance has the same sign as $84x-25$. Below $25/84$, knowing that the first seat is taken makes the last seat less likely to be taken. Above that threshold, it makes the last seat more likely to be taken. Longer rows can reverse direction several times.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{flips.pdf}\\[-2pt]
+{\small \textcolor{Accent}{\rule{13pt}{6pt}}\enspace Positive association\qquad
+\textcolor{Rust}{\rule{13pt}{6pt}}\enspace Negative association}
+\end{center}
+\snote{Each boundary comes from exact rational root isolation. The horizontal coordinate is $-\log_{10}(1-x)$, labeled in $x$. The left edge represents a limit. The normalized law at $x=0$ is undefined.}
+
+\sub{A broader pattern}
+When one seat blocks several neighbors on each side, record how many seats are empty at the left and right ends. A search over shuffled measurements recovered an arithmetic rule for which products of probabilities reverse their ordering repeatedly. Sections 4--7 derive a proposed classification for arbitrarily many factors at blocking distances one through twelve.
+
+\snote{\textbf{Status.} Internal research draft. An AI researcher chose the first problem without a supplied model or solution method. The second experiment used that discovery to design a search. Neither originality nor correctness has been certified by external peer review.}
+\clearpage
+\topline{1\quad The endpoint theorem}
+Let $X,Y$ be the endpoint indicators and $\mathbb P_x$ the tilted law. With expectations taken under the original uniform order, define
+\[
+ A_n=\EE x^M,\quad B_n=\EE[x^M X],\quad C_n=\EE[x^M XY],\qquad
+ F_n=A_nC_n-B_n^2 .
+\]
+Reflection gives $\Cov_x(X,Y)=F_n/A_n^2$. Count distinct changes of sign in the open interval $(0,1)$, denoting their number by $N_n$.
+
+\boxnote{\textbf{Theorem 1.} For $n\ge2$,
+\[
+ N_n\le\left\lfloor\frac{n-2}3\right\rfloor,\qquad
+ \lim_{n\to\infty}\frac{N_n}{n}=\frac13 .
+\]
+On every fixed $[a,b]\subset(0,1)$ with $a<b$, the number in $(a,b)$ is
+$n(\theta(b)-\theta(a))/\pi+O_{a,b}(1)$. Here $\theta(x)$ is the argument of the unique root $p$ of $p=\tanh(p+\atanh\sqrt{x})$ with $0<\im p<\pi/2$.}
+
+\sub{The degree bound}
+The final set is maximal independent. Its closed neighborhoods cover the path. Each contains at most three sites and each selected endpoint reduces that capacity by one. Hence $A_n,B_n,C_n$ are divisible by $x$ to powers $\lceil n/3\rceil,\lceil(n+1)/3\rceil,\lceil(n+2)/3\rceil$, respectively. The degree of $F_n$ is at most $n$. For odd $n$ the only largest independent set occupies both ends, so the degree-$n+1$ terms cancel. For even $n$ the maximum size is $n/2$. Removing guaranteed powers of $x$ leaves at most
+\[
+ n-\min\{\lceil n/3\rceil+\lceil(n+2)/3\rceil,\;2\lceil(n+1)/3\rceil\}
+ =\lfloor(n-2)/3\rfloor
+\]
+possible nonzero roots, including multiplicity.
+
+\sub{What is still conjectural}
+We conjecture equality for every $n\ge2$. Direct enumeration of all permutations checks the initial recurrence through nine sites. A separate first-choice recurrence checks every reduced determinant through 300 by interpolation at one more positive integer than the degree bound. Exact signs at ordered rational points give the maximum possible number of reversals for every $2\le n\le300$. The test changes variables to $x=z/(1+z)$, clears positive denominators, then brackets roots by integer arithmetic. The degree bound makes these finite counts exhaustive.
+
+For instance $F_5=x^4(84x-25)/900$. A claim that the sign is fixed by the parity of the distance between the ends for every activity fails already on this path.
+\clearpage
+\topline{2\quad Where the oscillation comes from}
+Use ordinary generating functions in $z$, writing $A,B,C$ for the three series. Set $A_0=1$, $B_0=C_0=0$. Condition on the first vertex accepted. Each side loses one neighbor and its remaining order is independently uniform. A side of residual length $-1$ supplies the selected endpoint itself. A side of length zero contributes no accepted endpoint. Differentiation cancels the $1/n$ from choosing the first vertex. Thus
+\[
+ A'=x(1+zA)^2,\qquad B'=x(1+zA)(1+zB),\qquad C'=x(1+zB)^2.
+\]
+Write $E=A-B$, $D=A-2B+C$, so $F_n=A_nD_n-E_n^2$. Put $s=\sqrt x$, $t=sz$, $\lambda=\atanh s$, and define
+\[
+ W=\cosh t+\sinh(t)/s,\quad V=W-zW',\quad V_0=\cosh t-t\sinh t .
+\]
+Primes still denote $z$ derivatives. Using $W''=xW$ and $V'=-xzW$, substitution and the initial values give
+\[
+ H(t)=\begin{pmatrix}A&E\\ E&D\end{pmatrix}
+   =\frac1V\begin{pmatrix} W'&1\\1&V_0\end{pmatrix}.
+\]
+In particular $E'=xz(1+zA)E$ and $D'=xz^2 E^2$.
+
+\sub{Ordering the poles}
+The zeros of $V$ are precisely $t=\tanh(t+\lambda)$. All are simple because the derivative of the difference at a root is $t^2$. There is a unique real root $r\in(0,1)$ by monotonicity. It has strictly smallest modulus. Indeed
+$V=1-\sum_{j\ge2}(j-1)c_j t^j/j!$, with $c_j=1$ for even $j$ and $1/s$ for odd $j$. Equality in the triangle bound at radius $r$ forces both $t^2$ and $t^3$ to be positive real.
+
+For an upper root $t=u+\ii v$, separation gives $\sin(2v)>0$ and $u=v\sinh(2(u+\lambda))/\sin(2v)$. Hence $u<-\lambda$, since otherwise the right side is at least $u+\lambda$. Put $U=-u$, $w=U-\lambda>0$. Then
+\[
+ \cosh(2w)=\frac{\sin(2v)}v-\cos(2v),\quad
+ U=\frac{v\sinh(2w)}{\sin(2v)},\quad U^2=1-2v\cot(2v)-v^2 .
+\]
+Allowed intervals are $(\alpha_k,k\pi+\pi/2)$, where $\alpha_0=0$ and $\tan\alpha_k=\alpha_k$ in $(k\pi,k\pi+\pi/2)$ for $k\ge1$. On each interval $\lambda=U-w>0$ varies from zero to infinity at the two ends. Differentiating the root equation gives $dt/d\lambda=t^{-2}-1$, hence $1=(2Uv/|t|^4)\lambda'(v)$. Each interval contributes one root.
+\clearpage
+\topline{3\quad Counting the reversals}
+Let $p=-U+\ii v$ be the first upper root, $\rho=|p|$. Taking moduli in $e^{2(t+\lambda)}=(1+t)/(1-t)$ gives
+\[
+ w=\tfrac14\log\left(1+\frac{4U}{(U-1)^2+v^2}\right)
+ \le\frac U{(U-1)^2+v^2}.
+\]
+For $U\ge2$, $U^2-\lambda^2<2Uw\le8$. For $U<2$ it is below 4. Thus $\rho^2<\lambda^2+8+\pi^2/4$. Every higher root has squared modulus above $\lambda^2+(5\pi/4)^2$ since $\alpha_1>5\pi/4$. This isolates $r,p,\overline p$.
+
+The phase $\theta=\arg p$ satisfies
+\[
+ \frac{d\theta}{d\lambda}
+ =\frac{v(\rho^4+v^2-3U^2)}{\rho^6}.
+\]
+With $h=2v$, multiplying the parenthesis by $\sin^2 h$ gives $h^2+h\sin h\cos h-2\sin^2 h$. Its value and first derivative vanish at zero. Its second derivative $4\sin h(\sin h-h\cos h)$ is positive on $(0,\pi)$. The relation for $U^2$ gives $U/v\to1/\sqrt3$ at zero, and $U\to\infty$ at the other endpoint. Hence $\theta$ increases strictly from $2\pi/3$ to $\pi$.
+
+\sub{Cancellation of the leading contribution}
+Set $L(a)=s\sinh a+\cosh a$ and $h_a=-1/(aV_t(a))$. At each pole $a$, the identities $L(a)V_0(a)=1$ and $L(a)^2(1-a^2)=1-x$ follow from $V(a)=0$. Each coefficient contribution is rank one. By subtracting the three poles and using Cauchy's bound with $\rho<R$ below the next pole modulus,
+\[
+ [t^n]H=\sum_{a=r,p,\overline p}h_a a^{-n}
+ \begin{pmatrix}L(a)&1\\1&1/L(a)\end{pmatrix}+O(R^{-n}).
+\]
+The determinant kills the leading square. Set $K=h_r h_p(L(r)-L(p))^2/(L(r)L(p))\ne0$. The remaining leading pair gives
+\[
+ (r\rho)^n s^{-2n}F_n=2|K|\cos(n\theta-\arg K)+O(\eta^n),\quad
+ \eta=\max(r/\rho,\rho/R)<1.
+\]
+On any compact interior interval, use finitely many local fixed contours. Differentiating there gives an error $O(n\eta^n)$ after normalization with a common $\eta<1$. The phase grows with derivative bounded below by a positive multiple of $n$. Each complete phase window of radius $\pi/4$ about a cosine zero contains exactly one simple crossing by monotonicity and endpoint signs. Only two partial windows can occur. This proves the local count. Expand the interval toward $(0,1)$ after taking a lower limit and use the degree bound to obtain Theorem 1. $\square$
+\clearpage
+\topline{4\quad What the program learned}
+Now an occupied seat blocks the next $d$ seats on either side. Let $L,R$ count the empty seats before the first and after the last occupied seat. Both lie between $0$ and $d$. For $n\ge1$ put
+\[
+ H_{ij,n}=\EE[x^M \mathbf1_{\{L=i,R=j\}}].
+\]
+Reflection identifies $ij$ and $ji$. Compare products with the same number of factors. The omitted normalization is common, so these comparisons also hold for probabilities.
+
+\boxnote{\textbf{The recovered rule.} Count how many times each individual label occurs on each side, including repeats. For example $H_{00}H_{12}$ and $H_{01}H_{02}$ both contain two zeros, one one and one two. Call such a comparison \emph{balanced}. These products repeatedly swap order.}
+
+\sub{Anonymized search}
+For each $d$ the search receives a shuffled list of channels, without their labels. It tries differences and then differences of products. It counts sign changes across an exact rational grid, ignoring zeros. No single-channel comparison yielded two reversals at every training length. For promising pairs of products, it subtracts their vectors of channel exponents, then finds the nullspace of the resulting matrix. Each null vector assigns a score to the channels that adds to the same value on both sides.
+
+A first attempt accepted too many candidates. At $d=3$ its scores admitted all 1,485 quadratic comparisons. We stopped that run and revised selection. For $q=2d+1$ the revised search uses lengths $6q+1,7q+2,8q+3$, then selects its cutoff on $10q+1$. For each $d=2,3,4,5$ the recovered space agrees \emph{exactly} with the span of the individual label counts. Equality of ranks after stacking the matrices checks this after unblinding.
+
+\sub{From pairs to triples}
+The selected scores predict which products of three factors to compare. Exclude pairs sharing a factor. Use all predictions up to 240 per distance, sampling beyond that. A pass requires at least two sign changes at every tested length.
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule $d$ & Selected & Random & Matched subset & Matched rivals\\\midrule
+2 & 4/4 & 0/4 & 3/3 & 0/3\\
+3 & 46/46 & 0/46 & 46/46 & 8/46\\
+4 & 240/240 & 3/240 & 240/240 & 69/240\\
+5 & 240/240 & 1/240 & 240/240 & 77/240\\\midrule
+Total & 530/530 & 4/530 & 529/529 & 154/529\\\bottomrule
+\end{tabular*}
+\end{center}
+\snote{The first test uses $12q+1,15q+3,18q+2$. The separate matched test uses $20q+1$. It holds the left product and the sum of labels fixed while changing their multiplicities. One formula had no such rival. The rows share underlying data. These are descriptive counts within a family.}
+\clearpage
+\topline{5\quad Which comparisons keep reversing?}
+\boxnote{\textbf{Theorem 2, computer-assisted.} Fix $1\le d\le12$ and two distinct commutative monomials of equal positive degree in the symmetric entries $H_{ij,n}$ with unit coefficients. For this comparison there exists $\epsilon>0$ such that on every fixed nondegenerate closed interval inside $(0,\epsilon)$, as $n$ grows,
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item balanced products swap order a number of times proportional to $n$,
+\item unbalanced products eventually have no ties.
+\end{itemize}
+For balanced products of degree two or three the first conclusion holds for \emph{every} $d\ge1$, with a proof independent of the rank computations.}
+
+The quantifiers matter. The activity interval may depend on the comparison. Finite unbalanced examples can have many reversals at larger activities, as in the matched test. We assert no universal threshold in $n$.
+
+\sub{A common denominator}
+Set $H_{ij}=\sum_{n\ge1} H_{ij,n}z^n$ and $w_i=\sum_j H_{ij}$. A side of length $k\le d$ following the first choice contributes $k$ empty sites, encoded by $z^k$. A longer side removes $d$ sites and leaves a nonempty subpath. Thus $\partial_z H_{ij}=x(z^i+z^d w_i)(z^j+z^d w_j)$. Put
+\[
+ q=2d+1,\quad x=q u^q,\quad z=y/u,\quad p_i=u^{d-i}y^i,\qquad P=\sum_i p_i.
+\]
+Primes now denote $y$ derivatives. Introduce the linear system
+\[
+ J=PV+y^d U,\qquad N_i'=q p_i J,\qquad U=\sum_i N_i,\qquad V'=-q y^d J
+\]
+with $V(0)=1$, $N_i(0)=0$. The solutions are entire in $y,u$. Summing the original equations verifies $w_i=N_i/V$ by uniqueness near zero. With $J_i=p_iV+y^d N_i$,
+\[
+ H_{ij}'=q J_i J_j/V^2 .
+\]
+At any zero $a$ of $V$, $a\ne0$ and $U(a)\ne0$ by uniqueness for the two-dimensional system. Thus $V'(a)\ne0$. The identities $J_i'(a)=dJ_i(a)/a$ and $V''(a)=2dV'(a)/a$ cancel the residue of $H_{ij}'$. Its primitive is meromorphic. A pole contributes to $[y^n]H_{ij}$ the quantity
+\[
+ D(a) N_i(a)N_j(a)a^{-n},\qquad D(a)=q a^{2d-1}/V'(a)^2.
+\]
+The outer product is the reason counting individual labels works.
+\clearpage
+\topline{6\quad The two leading contributions}
+At $u=0$, $J=y^d$ and $V=1-y^q$. Write $\alpha(u)$ for the root near 1 and $\omega=e^{2\pi\ii/q}$. Simultaneous rotation of $y,u$ by a $q$th root of unity leaves $V$ unchanged, so the roots near the unit circle are $\omega^k\alpha(u/\omega^k)$. On a fixed larger circle, Rouché's theorem excludes extra roots inside for sufficiently small $u$. The linear system gives
+\[
+ [u]J=y^{d-1}\left(1+\frac{y^q}{q-1}\right),\qquad
+ \alpha(u)=1-cu+O(u^2),\qquad c=\frac{2q}{(q-1)(2q-1)} .
+\]
+The first-order changes to the moduli are $-c\cos(2\pi k/q)$. For small positive $u$, the nearest pole is $r=\alpha(u)$, followed by $p=\omega\alpha(u/\omega)$ and its conjugate. The derivative of $\theta=\arg p$ with respect to $u$ tends to $c\sin(2\pi/q)>0$.
+
+\sub{How equality at the first pole can occur}
+Put $h_i=d+i+1$ and $b_i(u)=h_i\int_0^{\alpha(u)}y^i J(y,u)\,dy$. Then $b_i(0)=1$ and
+\[
+ N_i(r)=\frac{q u^{d-i}}{h_i} b_i(u),\qquad
+ f_i=\frac{N_i(p)}{N_i(r)}=\omega^{h_i}\frac{b_i(u/\omega)}{b_i(u)} .
+\]
+Let $a_{ij}$, $i\le j$, be the difference of channel exponents in the two products, and $\ell_i$ their differences of individual label counts. If the two leading products agree identically near zero, equality of degrees and then comparison of powers of $u$, constants and logarithmic derivatives give
+\[
+ \sum_i\ell_i=0,\qquad\sum_i\ell_i\,u b_i'/b_i=0 ,
+\]
+where here the derivatives are in $u$. The first rank test on the next page forces all $\ell_i=0$. Otherwise the leading difference is nonzero for sufficiently small positive $u$ and dominates uniformly on each compact interior interval.
+
+\sub{What remains after cancellation}
+When balanced, divide by the common positive leading product and by $(r/|p|)^n$. The factors $u^n$ converting coefficients cancel. Expanding the products gives
+\[
+ 2\re\left[e^{-\ii n\theta}\frac{D(p)}{D(r)}
+          \sum_{i\le j}a_{ij}f_i f_j\right]+O(\eta^n),\qquad \eta<1 .
+\]
+Other terms contain two smaller contributions or a pole strictly farther away. If the mixed sum is not identically zero, it stays nonzero for small positive $u$. The fixed-contour derivative bounds and phase windows of Section 3 give $n(\theta(b)-\theta(a))/\pi+O(1)$ crossings on $[a,b]$ in the $u$ coordinate.
+\clearpage
+\topline{7\quad Two ways to certify nonvanishing}
+\sub{7.1\quad Any fixed degree, distances one through twelve}
+The first matrix has a row of ones and rows $[u^k]\,u b_i'/b_i$ for $1\le k\le d+3$. The second matrix has columns indexed by $i\le j$. Expand $f_i f_j$ through order $d+3$. At each order, express the coefficient in the rational power basis of $\mathbb Q(\omega)$ by reduction modulo the cyclotomic polynomial $\Phi_q$. Stack these coordinates. Full column rank rules out every nonzero integer vector $a$, independently of the degree.
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrr@{\qquad\qquad}rrr@{}}
+\toprule $d$ & First rank & Second rank & $d$ & First rank & Second rank\\\midrule
+1&2&3&7&8&36\\
+2&3&6&8&9&45\\
+3&4&10&9&10&55\\
+4&5&15&10&11&66\\
+5&6&21&11&12&78\\
+6&7&28&12&13&91\\\bottomrule
+\end{tabular*}
+\end{center}
+All values are the full column counts. The rational calculation uses $J=y^d(U+V)+(P-y^d)V$, $(U+V)'=q(P-y^d)J$ to compute each order from earlier orders. The new coefficient in $V(\alpha(u),u)=0$ multiplies $-q$. An independent calculation differentiates $J/y^d$ and uses
+\[
+ (y^{-2d}V')'=q V\sum_{a=1}^{d}a u^a y^{-a-1}.
+\]
+This second implementation computes ranks modulo 1009. Every divisor is a unit there. A nonzero minor after reduction certifies a nonzero rational minor. This establishes the finite algebra used in Theorem 2.
+
+\sub{7.2\quad Every distance, balanced pairs and triples}
+Cancel common factors. Vanishing at order zero would give two equal sums of at most three unit numbers $\omega^{h_i+h_j}$. Products agree by balance. For three numbers the second symmetric polynomial is the product times the conjugate of the sum. Thus the multisets agree, also for two numbers. Since $0\le i+j<q$, the pair sums agree as multisets.
+
+Now $b_i'(0)=\lambda(h_i)$ with
+\[
+ \lambda(h)=h\left(-c+\frac1{h-1}+\frac1{(q-1)(h+q-1)}\right).
+\]
+After dividing by $\omega^{-1}-1$, the order-one coefficient weights the same points by the differences of $\lambda(h_i)+\lambda(h_j)$ summed in each class. Those weights sum to zero by balance. Any set of up to three distinct circle points is affinely independent, so vanishing forces all weights to vanish. Unless every pair sum is the same, there is a singleton class. Strict convexity, $\lambda''(h)=2/(h-1)^3-2/(h+q-1)^3>0$, forces its two pairs to agree. That contradicts cancellation. If every sum agrees, each label determines its partner and balance forces identical products. $\square$
+\clearpage
+\topline{8\quad What to review first}
+\sub{Provenance}
+The project lead asked for discovery without supplying the key insight. A fresh AI researcher chose the process, observable, conjectures and proof method. Its initial claim that distance might determine the sign under all tilts failed at five vertices. The researcher froze its replacement argument before its literature search. The archive contains the text and digests. A local digest identifies the content and cannot establish an independent timestamp or exclude knowledge from model training.
+
+The second experiment began \emph{after} that result. We supplied a larger blocking distance, end measurements, a reversal objective, a grammar of products and differences, and a way to derive additive scores. The program selected successful formulas and learned a space of scores without the channel labels. The first theorem made cancellation a natural mechanism to look for in this follow-up. AI analysis recognized its meaning, developed the general proof and wrote the rank tests. The outcome supports limited autonomous discovery. The symbolic program itself did not choose the initial process or write these proofs.
+
+\sub{Checks that could change the conclusion}
+\textbf{First.} Independently derive the matrix generating functions, the ordering of the next two poles and the uniform estimates on compact intervals. The claim about all path lengths remains open here despite the finite checks.
+
+\textbf{Second.} Rebuild the general recurrence from random orders and check both rank certificates. In particular, an error shared by the two derivations of the boundary series could undermine the unrestricted-degree result. The balanced two- and three-factor argument avoids these rank computations.
+
+\textbf{Third.} Check priority in random sequential adsorption, random greedy independent sets and dimer deposition. Prior work below supplies closely related ingredients. We did not identify a prior statement of the reversal count or product classification in the sources searched. This does not establish novelty.
+
+\sub{Closest sources}
+{\small
+[1] M. D. Penrose and A. Sudbury (2005). \urltxt{https://arxiv.org/pdf/math/0503519}{Exact and approximate results for deposition and annihilation processes on graphs}, Theorem 5. Correlation signs on bipartite graphs under the ordinary law.\par
+[2] P. L. Krapivsky (2020). \urltxt{https://arxiv.org/pdf/2009.08609}{Large deviations in one-dimensional random sequential adsorption}, Sec. II and equations (33)--(38). Size generating function and its dominant singularity.\par
+[3] G. De Smedt, C. Godrèche and J. M. Luck (2002). \urltxt{https://arxiv.org/pdf/cond-mat/0202465}{Jamming, freezing and metastability in one-dimensional spin systems}, Sec. 3.4. The dimer representation shifts the path length by one.\par}
+\snote{\textbf{Archive guide.} The initial argument is in \code{independent/frozen.md}. The general proof is in \code{engine/general.md}. The scripts, exact matrices, failed first selection rule, raw scores and a reproducibility guide accompany this draft. Supplementary asymptotic calculations in the archive are exploratory and are unnecessary for the two theorems.}
+\end{document}

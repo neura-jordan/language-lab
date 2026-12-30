@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\Number}{05}
+\newcommand{\PaperTitle}{A directional shear estimate and a Collatz counting law}
+\newcommand{\Running}{Proof review and extensions}
+\usepackage{paper}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\D}{\partial}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\W}{W^{2,4}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\begin{document}
+\startpaper{A directional shear estimate\\and a Collatz counting law}{Independent internal checks and proposed extensions}
+\heading{Summary.} Two fresh AI reviewers attempted to disprove the localized shear argument in \emph{FluidClimb}. One found a counterexample to a reading of the stability estimate that omits its small-error condition. The intended application satisfies that condition. The second reviewer tested the scaling, background and frequency comparisons. Both also examined the extension below. These are internal checks and the continuous argument remains open to expert review.
+
+\sub{1\quad Inflation in just one direction}
+Consider the unforced incompressible Navier--Stokes equations on $\TT^3=(\RR/2\pi\mathbb Z)^3$ with fixed viscosity $\nu>0$. Use Lebesgue measure and orthonormal Fourier coefficients. Define a set of frequency intervals and a squared norm
+\[
+ \mathcal E=\bigcup_{j\ge1}[\exp(4^j),\exp(2\cdot4^j)],\qquad
+ \norm u_X^2=\sum_{k\ne0}\left(1+\mathbf1_{\mathcal E}(|k_1|)
+ \frac{|k_1|}{\log(e+|k_1|)}\right)|\widehat u(k)|^2.
+\]
+\boxnote{\textbf{Proposition A.} Fix any $M,K,\epsilon>0$ and any open ball. There is one smooth, mean-zero, divergence-free perturbation $f$ supported in the ball and one time $0<t_*<\epsilon$, with $\norm f_X<\epsilon$, such that the following holds for every smooth, mean-zero, divergence-free $g$ with $\norm g_{\W}\le M$. The smooth solution starting at $g+f$ exists through $t_*$ and has $\norm{u(t_*)}_X>K$.}
+Only a sparse collection of frequencies in one coordinate receives extra weight. The same construction works with the gaps filled and for a fixed logarithmic power $\gamma>0$ in the denominator, using the corresponding envelope throughout. The perturbation can depend on the targets and that power.
+
+\sub{What this says about the critical boundary}
+The physical solutions here stay smooth until measurement. The mechanism gives no singularity. For the exact critical $\dot H^{1/2}$ norm, write $\Lambda=(-\Delta)^{1/2}$. Hölder and $\dot H^{1/2}\hookrightarrow L^3$ imply
+\[
+ |\langle u\cdot\nabla u,\Lambda u\rangle|
+ \le C\norm u_{\dot H^{1/2}}\norm u_{\dot H^{3/2}}^2.
+\]
+Dissipation absorbs this for sufficiently small initial critical norm by continuity. Inflation from arbitrarily small critical data is therefore impossible in that norm. The logarithmic loss matters.
+\clearpage
+\topline{2\quad Correct scope of the stability estimate}
+Use a torus of side $2\pi N$ in coordinates $y$. Fix $T\ge1$, and let $L$ be a large multiple of $2\pi$, with $\pi N>4L$. Take a smooth $0\le\chi\le1$, equal to one on $[-2,2]^3$ and supported in $(-3,3)^3$. Define
+\[
+ a=\chi(y/L),\qquad\theta=y_2-\tau a\sin y_1,\qquad
+ V=\nabla_y\times(a\cos\theta,0,a\cos y_1).
+\]
+Use the full derivative. At constant $a$, $V=(0,a\sin y_1,a\sin\theta)$ solves the pressure-free inviscid equation. With the cutoff, every remaining inviscid term contains an envelope derivative. Thus on $0\le\tau\le T$ with $0<\mu\le1$,
+\[
+ \norm V_{W^{4,\infty}}\le C_T,\quad
+ R=\D_\tau V+V\cdot\nabla V-\mu\Delta V,\quad
+ \norm R_{\W}\le C_T(L^{-1/4}+\mu L^{3/4}).
+\]
+Here $L^{3/4}$ comes from the volume, and an envelope derivative costs $L^{-1}$.
+
+\sub{Error and pressure}
+Let $b$ solve the equations at viscosity $\mu$ with initial data $V(0)+e_0$. Put $e=b-V$, $E=\norm e_{\W}$ using the fourth-power sum. Write $F=b\cdot\nabla e+e\cdot\nabla V$. With $p$ the actual pressure, $q=p+\Delta^{-1}\operatorname{div}R$ and $\PP$ the Leray projection, we have
+\[
+ \D_\tau e+F+\nabla q-\mu\Delta e=-\PP R,\qquad
+ H=-\Delta q=\D_i b_j\,\D_j e_i+\D_i e_j\,\D_j V_i.
+\]
+Periodic second-order Riesz bounds on $L^4$ are independent of $N$ by dilation. Local embedding on unit balls gives a uniform $\W\hookrightarrow W^{1,\infty}$. Apply the order-zero multipliers to $F,H,\nabla H$ respectively. Split $D^2b\,De$ into $D^2V\,De+D^2e\,De$ before estimating. This gives
+\[
+ \norm{\nabla q}_{\W}\le C(\norm F_4+\norm H_4+\norm{\nabla H}_4)
+ \le C_T(E+E^2).
+\]
+Differentiate the error equation through order two and test each component against the cube of the corresponding derivative. Transport cancels and diffusion is dissipative. The commutators contain $Db\,D^j e$ or $D^2 b\,De$ with $j\le2$. Bound the $e$ factor in $L^4$ and the smooth coefficient in $L^\infty$, switching the factors for $D^2 e\,De$ as needed. Regularizing the fourth root at zero gives the upper derivative bound $E'\le C_T(E+E^2+\norm R_{\W})$.
+\clearpage
+\topline{3\quad A genuine failure outside the hypothesis}
+\boxnote{\textbf{Correction to estimate (3) of \emph{FluidClimb}.} First assume $E(0)<1$ and stop at the first time $E=1$, at $T$ or at the end of smooth existence, whichever comes first. Up to this stop, Grönwall gives
+\[
+ E(\tau)\le B_T:=C_T(E(0)+L^{-1/4}+\mu L^{3/4}).
+\]
+If $B_T<1/2$, then smooth existence and the estimate extend through $T$.}
+
+Indeed a first exit would contradict the bound. Moreover $\norm{\nabla b}_\infty$ stays bounded. On each fixed torus the $H^3$ energy inequality extends the solution. The middle product in the commutator uses $\norm{D^2 b}_4^2\le C\norm{Db}_\infty\norm{D^3 b}_2$, obtained by integration by parts and Hölder. The initial $H^3$ norm need only be finite for each background. The argument needs no uniform bound on that higher norm.
+
+\sub{Counterexample if the condition is deleted}
+Keep a fixed admissible torus and envelope, take $T=1$ and use
+\[
+ b(0)=(0,m\sin y_1,m\sin y_2),\quad e_0=b(0)-V(0).
+\]
+The second component becomes $m e^{-\mu\tau}\sin y_1$ and the third solves a linear advection-diffusion equation with this drift. For fixed $m$, as $\mu\downarrow0$ the third component at time one tends in $W^{2,4}$ to
+\[
+ m\sin(y_2-m\sin y_1).
+\]
+For example, subtract the inviscid scalar equation. The source in the difference equation is the drift difference times a smooth derivative plus $\mu$ times a smooth Laplacian, of order $O_m(\mu)$ in $H^4$. The linear $H^4$ energy bound gives convergence and hence the indicated embedding.
+
+Differentiating twice in $y_1$ gives a term of size $m^3$ times $\cos^2 y_1\sin(y_2-m\sin y_1)$ and a remainder of order $m^2$. Translation in $y_2$ leaves the leading $L^4$ norm a fixed positive multiple of $m^3$. Yet $E(0)=O(m)$ as $m\to\infty$. Taking the viscosity limit first contradicts any unconditional linear estimate uniform in $\mu$.
+
+\sub{What Lean checked}
+Lean 4.19 with mathlib checked the real-frequency bounds from the original claim, a three-wave matrix obstruction, scalar comparison under a quadratic error inequality, a continuity argument and the final scalar estimate after frequency filtering. The continuum estimates, pressure equation and PDE continuation above are separate mathematical arguments.
+\clearpage
+\topline{4\quad Capturing the signal in one frequency slab}
+Let $Q=[-L,L]^3$, $h=1/T$ and $\delta_h b=b(y+h e_1)-b(y)$. Both points in this increment are in the flat region for $y\in Q$. At time $T$ the mean of $|\delta_h V_3|^2$ over $Q$ is the mean over $y_1$ of
+\[
+ 1-\cos\big(2T\sin(1/(2T))\cos(y_1+1/(2T))\big).
+\]
+It is at least $4/\pi^4$ by $1-\cos z\ge 2z^2/\pi^2$ for $|z|\le1$ and $2T\sin(1/(2T))\ge 2/\pi$. Make $B_T$ absolutely small. Then $\norm{\delta_h b(T)}_{L^2(Q)}\ge c|Q|^{1/2}$. At fixed $T$, choose $L$ large enough so all terms from differentiating the envelope are bounded by one. The frozen profile gives $\norm b_\infty\le C$ and $\norm{\D_1 b}_\infty\le CT$ with absolute constants at measurement.
+
+\sub{Discarding both tails}
+Choose a smooth even multiplier $0\le\eta\le1$ supported in $[-2,2]$ and one on $[-1,1]$. Let $K_0$ be its inverse Fourier transform with $\int K_0=1$. Define $P_d b=\int_{\RR}K_0(z)b(y-z e_1/d)\,dz$. For constants $0<a<1<B$,
+\[
+ \norm{\delta_hP_{aT}b}_\infty\le a\norm{K_0'}_1\norm b_\infty,\qquad
+ \norm{\delta_h(I-P_{BT})b}_\infty
+ \le\frac{2\norm{zK_0}_1}{BT}\norm{\D_1 b}_\infty .
+\]
+Choose $a$ small and $B$ large to make both errors below $c/4$. Subtract on $Q$, then use the global $L^2$ norm for the retained term only. The retained multiplier has absolute value at most two and vanishes outside $aT\le |k_1|/N\le2BT$. Hence the projection of $b$ onto this slab has $L^2$ norm at least $c' L^{3/2}$.
+
+\sub{One packet works for every background}
+Use $y=N(x-x_0)$, $\tau=AN^2t$, $u=AN b$, $\mu=\nu/A$, $e_0=g(x_0+y/N)/(AN)$. Then $E(0)\le M N^{-1/4}/A$. Take $D_N=N/\log(e+N)$ and $N=\lceil\exp(3\cdot4^j/2)\rceil$. At fixed $T$ the entire slab eventually lies in $\mathcal E$. Its weight is at least $(aT/2)D_N$. Globally the weight is at most $C D_N(1+|k|^2/N^2)$ by monotonicity of $r/\log(e+r)$ and the declining ratio to $r$.
+
+\clearpage
+\topline{5\quad Finishing the directional argument}
+The physical perturbation is $f(x)=AN V(0,N(x-x_0))$. It has mean zero and is solenoidal by the curl construction. It is supported in a ball of radius at most $3\sqrt3 L/N$. Changing variables, the $L^2$ norm gains a factor $AN^{-1/2}$. By Plancherel, $\norm{V(0)}_{H^1}\le C L^{3/2}$ and the lower bound on the slab,
+\[
+ \norm f_X\le C A L^{3/2}\sqrt{D_N/N},\qquad
+ \norm {u(t_*)}_X\ge c A L^{3/2}\sqrt{T D_N/N},\qquad t_*=\frac T{AN^2}.
+\]
+Choose $\delta>0$ with $C\delta<\epsilon$, then $T$ with $c\delta\sqrt{T}>K$. Next fix $L$ to control the envelope terms and the $L^{-1/4}$ contribution to $B_T$. Finally set
+\[
+ A=\delta L^{-3/2}\sqrt{N/D_N}
+\]
+and take $j$ large. Then $A\to\infty$, the scaled background and the viscous error vanish uniformly, the initial packet fits and $0<t_*<\epsilon$. The physical viscosity is $A\mu=\nu$. This proves Proposition A conditional on the standard analytic estimates. For $\gamma>0$ replace $D_N$ by $N/\log(e+N)^\gamma$ and use eventual monotonicity, absorbing bounded frequencies into the constant. $\square$
+
+\sub{How this compares with previous results}
+Luo [1, 2] establishes inflation in supercritical Sobolev and Besov spaces on Euclidean space. Palasek [3] studies growth from bounded critical data in another norm. The narrower point for review is the combination of a fixed torus, a directional weight with gaps, a localized perturbation and one time working over bounded background families. This comparison does not establish priority. The proof uses standard local classical existence, periodic multiplier bounds and Sobolev estimates [4, 5].
+
+{\small
+[1] X. Luo. \urltxt{https://arxiv.org/abs/2404.07813}{Illposedness of incompressible fluids in supercritical Sobolev spaces}.\par
+[2] X. Luo. \urltxt{https://arxiv.org/abs/2504.08288}{Sharp norm inflation for 3D Navier--Stokes equations in supercritical spaces}.\par
+[3] S. Palasek. \urltxt{https://arxiv.org/abs/2509.18595}{Arbitrary norm growth in the 3D Navier--Stokes equations}.\par
+[4] L. Grafakos. \emph{Classical Fourier Analysis}, 3rd ed., Section 4.3.\par
+[5] T. Tao. \urltxt{https://arxiv.org/abs/1108.1165}{Localisation and compactness properties of the Navier--Stokes global regularity problem}.\par}
+\boxnote{\textbf{Scope.} The two reviewers received the manuscript without information on the separate Millennium Prize announcement. Their reports concern this growth proposition only.}
+\clearpage
+\topline{6\quad A third count for the Collatz filter}
+For the shortcut map $T(x)=x/2$ on even integers and $(3x+1)/2$ on odd integers, let $\tau$ be the first $i\ge0$ at which $T^i(x)<x$ or $T^i(x)\equiv7\bmod 8$. The earlier \emph{FirstEvent} calculation gives a maximum of 227 for $2\le x<2^{154}$. Its filter retains words of 178 input parities with $3^{a_j}>2^j$ at every positive prefix, where $a_j$ counts odd inputs, and no substring $111$. These tests allow a large reduction before individual iteration.
+
+\sub{Could both earlier searches omit the same start?}
+A new count uses direct integer lifts. A graph vertex records length $i$, odd count $a$ and the trailing run of ones. Let $F,G$ count legal prefixes into and suffixes out of each vertex. Cut each complete path at the first vertex satisfying
+\[
+ (i+1)F\ge(179-i)G\quad\text{or}\quad i=154 .
+\]
+The criterion crosses once because $F$ increases weakly and $G$ decreases weakly. Combine incoming crossing edges by head. Each part represents a disjoint product of prefixes and suffixes.
+
+At cut length $r$, a prefix determines $p<2^r$ and $v=T^r(p)$. The suffix determines its own starting residue $S$ modulo $m=2^{178-r}$. The lift identity
+\[
+ T^r(p+2^r z)=v+3^{a_r}z
+\]
+gives $z=(s-c)\bmod m$ where $s=3^{-a_r}S$ and $c=3^{-a_r}v$ modulo $m$. The range test is $0\le z<B=2^{154-r}$. In $2^{24}$ circular bins of width $B$, $s$ must be in the same bin with offset at least that of $c$, or in the next bin with a strictly smaller offset. This includes wraparound.
+
+\begin{center}\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule New count & Result\\\midrule
+Groups / complete parity words & 49\quad / \quad 30,536,642,251,142,347\\
+Prefix / suffix entries & 894,302,355\quad / \quad 903,165,756\\
+Same bin / next bin & 909,455,611\quad / \quad 910,725,609\\
+\textbf{Starts meeting the filter} & \textbf{1,820,181,220}\\\bottomrule
+\end{tabular*}
+\end{center}
+The count matches the earlier distinct records exactly. Direct integer enumeration agreed in 21 smaller tests. This check addresses shared omissions inside the filter. It shares the parity reduction with the earlier work and does not replay all trajectories. Neither the count nor step 227 establishes that all starts reach one.
+\clearpage
+\topline{7\quad How rare are late first events?}
+\boxnote{\textbf{Proposition B.} Let $C_n=\#\{2\le x<2^n:\tau(x)\ge n\}$. Then
+\[
+ C_n=\Theta(\lambda^n n^{-3/2}),\qquad
+ \lambda=1.2827090738\ldots .
+\]
+This concerns all sufficiently large lengths. It is independent of the finite enumeration.}
+
+Write $\alpha=\log_3 2$, $\mu=\alpha/(1-\alpha)\in(1,2)$. Choose $w>1$ so
+\[
+ \frac{w+2w^2}{1+w+w^2}=\mu,\qquad
+ \lambda=(1+w+w^2)^{1-\alpha}w^{-\alpha}.
+\]
+The mean increases strictly with $w$ since its derivative with respect to $\log w$ is a positive variance. Let $B$ take values $0,1,2$ with probabilities $w^b/Z$, $Z=1+w+w^2$. Then $\lambda>1$, since $\log\lambda$ is $(1-\alpha)$ times the entropy of $B$. Define the centered walk $S_k=\sum_{j=1}^k(B_j-\mu)$ with independent copies.
+
+\sub{Encoding}
+The parity word of length $n$ identifies one residue modulo $2^n$. Adding $2^i$ preserves the first $i$ parities and adds an odd integer, a power of three, at step $i$, flipping the next bit. Three consecutive odd inputs are equivalent to a mark at their first position. Every word without $111$ is a concatenation of blocks $1^b0$, $0\le b\le2$, and a final run $1^t$, $0\le t\le2$.
+
+\sub{Lower bound by rotation}
+Set $a=\lceil\alpha n\rceil$, $z=n-a$. The probability that $z$ independent blocks contain precisely $a$ ones is at least $c/\sqrt z$. Indeed $a-\mu z=O(1)$. Choose the number of twos within $\sqrt z$ of its expectation. The prescribed total fixes the numbers of zeros and ones within $O(\sqrt z)$ of their expectations. For large $z$ this gives $\gg\sqrt z$ admissible triples, each of probability $\gg 1/z$ by Stirling's formula.
+
+Each such word has probability $w^a/Z^z$. Rotate its blocks to start after a minimum of the partial sums. All nonempty partial sums are positive, using $\mu$ irrational and positive final sum. At block ends this means $a_j>\alpha j$, and intermediate ones preserve strict positivity. Thus the lifted start cannot descend in these $n$ steps. The word ends in zero, so no mark can start at either of the last two positions. Neither zero nor one has these prefixes for large $n$. At most $z$ rotations give the same word. Hence $C_n\gg Z^z w^{-a} z^{-3/2}\gg\lambda^n n^{-3/2}$.
+\clearpage
+\topline{8\quad The matching upper bound}
+We record two elementary walk bounds. Uniformly for $b\ge0$ and $m\ge1$,
+\[
+ \Pr(\min_{k\le m}S_k\ge-b)\le C(b+1)m^{-1/2},\qquad
+ \sup_s\Pr(S_m=s)\le C m^{-1/2}.
+\]
+For the first, if $b>\sqrt m$ the claim is trivial. Otherwise stop upon leaving $[-b,\sqrt m]$. The overshoot is at most two. The stopping time has finite mean since a sufficiently long run of negative steps forces exit. The stopped mean gives upper exit probability at most $(b+2)/\sqrt m$. The stopped second moment is at most $C(b+1)\sqrt m$ by this probability and the two exit ranges. The martingale $S_k^2-k\operatorname{Var}(B)$ and Markov's inequality give the bound. The same reasoning applies to $-S$. For the second bound apply Fourier inversion to $\sum B_i$ on $[-\pi,\pi]$. Its one-step characteristic function has modulus at most $e^{-c t^2}$ there by positive variance near zero and span one elsewhere.
+
+\sub{Three independent blocks of time}
+For $x\ge n^2$ with $\tau(x)\ge n$, every state through $n-1$ is at least $x$. Thus $2^j\le(3+1/x)^{a_j}$ for $j<n$ and $a_j-\alpha j\ge -O(1/n)$. Allowing the last bit weakens the bound by at most one. In particular the encoded walk stays above $-C$ at every block end.
+
+Suppose there are $a$ ones, $z=n-a$ zeros and $t$ trailing ones. Write $D=a-\alpha n\ge-C'$ and $h=a-t-\mu z=D/(1-\alpha)-t$. We require $S_z=h$ and $S_k\ge-C$ throughout. Split the $z$ blocks into three groups of comparable size. The first must survive above $-C$. In reversed order the last must have all partial sums at most $h+C$. Conditional on those two groups, the middle must hit one specified value. Since $z\ge(n-2)/3$, the two bounds above give probability at most $C_1(1+\max(D,0)) n^{-3/2}$.
+
+Multiply by $Z^z w^{-a+t}=\lambda^n (Zw)^{-D}w^t$ to recover the number of words. Sum over the three possible tails and over $D$, which increases by one from a bounded lower endpoint. The geometric decay absorbs the linear factor. The discarded $x<n^2$ contribute at most $n^2$. This proves Proposition B. $\square$
+
+\snote{\textbf{Consequence.} Starts below $X$ that never descend or meet a mark number at most $O(X^{\log_2\lambda}/(\log X)^{3/2})$, with $\log_2\lambda\approx0.359194$. The estimate follows by taking $n=\lceil\log_2 X\rceil$. A sparse set can still be nonempty.}
+
+\clearpage
+\topline{9\quad Independent checks and limitations}
+\sub{The lower witness}
+The individual start
+\[
+ 18036704979179144096564266446334569840667262971
+\]
+has no mark or descent at times 0 through 226. At step 227 the state is
+\[
+ 14147757621639963985471596756285867968416817537 ,
+\]
+strictly smaller than the start. Lean verifies the range, all earlier tests and the terminal state using kernel computation. It also proves that three odd inputs characterize a mark, proves the lift identity by induction, and proves the next parity flips. The finite upper bound still relies on the filter justification and exhaustive C++ computations from \emph{FirstEvent}.
+
+\sub{How to reproduce the count}
+The program starts a prefix or suffix at residue zero. At each free position $i$ with running odd count $a$, add $3^a$ to the current state if its parity disagrees with the required bit. This represents adding $2^i$ to the chosen residue. Apply the shortcut map once. For prefixes retain the final state. For suffixes retain the chosen residue.
+
+The largest cut length is 154 and no more than 103 odd bits occur by a cut. After $i$ lifts, for the representative $p<2^i$, the current state is below $3^{a_i}$ by induction. At the next step the adjusted state is at most $2\cdot 3^{a_i}-1$, so the next integer is below $3^{a_{i+1}}$. The wide path uses 192 bits. A narrower path is used when the final odd count is at most 77. At most 83 bits are needed for suffix residues. Arithmetic for the odd inverse and the final low bits is taken modulo $2^{128}$. The interval decision retains all necessary bits.
+
+\sub{Comparison and provenance}
+Yolcu, Aaronson and Heule [6] ask whether nonconvergent trajectories encounter $7\bmod8$. An earlier manuscript [7] uses the triple obstruction and reports the slow growth of the surviving tree. Proposition B analyzes actual late starts including the two final positions. No claim of priority is made.
+
+{\small [6] E. Yolcu, S. Aaronson and M. J. H. Heule. \urltxt{https://emreyolcu.com/research/rewriting-collatz.pdf}{An Automated Approach to the Collatz Conjecture}, Conjecture 4.13.\par
+[7] freelan\_lab. \urltxt{https://rstation.ai/problems/collatz/papers/186/v2}{Nonconvergent Collatz orbits that avoid 7 modulo 8 lie above $2^{129}$}, version 2, November 2026.\par}
+\authors
+\end{document}

@@ -2,6 +2,18 @@
 
 Please report the smallest reproducible discrepancy you can find. Include the commit, the command or derivation, what you expected and what you observed. A mathematical objection is useful even without running the code.
 
+## Parking reversals
+
+1. Independently reconstruct the generating functions. Test whether the ordering of the three closest poles and the compact-interval error estimates in the [paper](notes/Parking.pdf) hold throughout the stated domain.
+2. Check [the rank calculations](notes/engine/ranks.py) against the [second recurrence](notes/engine/verify_ranks.py). Both are independent of the empirical scores. The finite conjecture still needs a proof beyond the tested lengths.
+3. Check [the shuffled-channel search](notes/engine/search.py) and [the matched controls](notes/engine/challenge.py) for information that could have influenced selection. The observations are dependent within each experiment.
+
+## Directional growth and the additional count
+
+1. Challenge the estimates of the pressure derivatives and the local Fourier projection in the [review note](notes/Review.pdf). The bootstrap uses a small-error condition. The [formal lemmas](notes/ns/Fluid.lean) do not verify the full continuum proof.
+2. Rederive the circular bin boundaries in [the third enumeration](notes/collatz/carry.cpp). The count tests for omissions inside the parity filter. All three methods rely on the reduction itself.
+3. Audit the terminal bits, minimum rotation and three independent walk segments in the proposed asymptotic count.
+
 ## First-event bound
 
 1. **Coverage.** Rederive the exclusion of short starts and the admissible parity prefixes in [sections 2 and 3](collatz/FirstEvent.pdf) without using the program's recurrence. An omitted case could pass both searches and the decoder.
