@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+/equations/bin/
+/equations/ref/
+/collatz/review/codec_test
+/collatz/review/lift

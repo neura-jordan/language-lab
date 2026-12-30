@@ -1,0 +1,4 @@
+# Verification uses exact bytes including the original CSV line endings.
+* -text
+*.pdf binary
+*.gz binary

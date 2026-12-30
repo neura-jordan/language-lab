@@ -1,0 +1,61 @@
+learned 262145 1284 x^1,y*x^2
+learned 131073 699 x^1,y*sign*x^1
+learned 262153 37 x^1,sign*x^2,y*x^2
+learned 262169 21 x^1,sign*x^2,x^3,y*x^2
+learned 153 18 x^1,sign*x^2,x^3,sign*x^4
+learned 25 12 x^1,sign*x^2,x^3
+learned 131097 7 x^1,sign*x^2,x^3,y*sign*x^1
+learned 131081 6 x^1,sign*x^2,y*sign*x^1
+learned 32921 5 x^1,sign*x^2,x^3,sign*x^4,sign*x^8
+learned 262297 5 x^1,sign*x^2,x^3,sign*x^4,y*x^2
+learned 273 3 x^1,x^3,x^5
+learned 409 3 x^1,sign*x^2,x^3,sign*x^4,x^5
+apply 262145 x^1,y*x^2
+apply 131073 x^1,y*sign*x^1
+apply 262153 x^1,sign*x^2,y*x^2
+apply 262169 x^1,sign*x^2,x^3,y*x^2
+apply 153 x^1,sign*x^2,x^3,sign*x^4
+apply 25 x^1,sign*x^2,x^3
+apply 131097 x^1,sign*x^2,x^3,y*sign*x^1
+apply 131081 x^1,sign*x^2,y*sign*x^1
+apply 32921 x^1,sign*x^2,x^3,sign*x^4,sign*x^8
+apply 262297 x^1,sign*x^2,x^3,sign*x^4,y*x^2
+apply 273 x^1,x^3,x^5
+apply 409 x^1,sign*x^2,x^3,sign*x^4,x^5
+apply 262148 x^2,y*x^2
+apply 131076 x^2,y*sign*x^1
+apply 262180 x^2,sign*x^3,y*x^2
+apply 262244 x^2,sign*x^3,x^4,y*x^2
+apply 612 x^2,sign*x^3,x^4,sign*x^5
+apply 100 x^2,sign*x^3,x^4
+apply 131172 x^2,sign*x^3,x^4,y*sign*x^1
+apply 131108 x^2,sign*x^3,y*sign*x^1
+apply 262756 x^2,sign*x^3,x^4,sign*x^5,y*x^2
+apply 1092 x^2,x^4,x^6
+apply 1636 x^2,sign*x^3,x^4,sign*x^5,x^6
+apply 262152 sign*x^2,y*x^2
+apply 131080 sign*x^2,y*sign*x^1
+apply 262168 sign*x^2,x^3,y*x^2
+apply 262296 sign*x^2,x^3,sign*x^4,y*x^2
+apply 408 sign*x^2,x^3,sign*x^4,x^5
+apply 152 sign*x^2,x^3,sign*x^4
+apply 131224 sign*x^2,x^3,sign*x^4,y*sign*x^1
+apply 131096 sign*x^2,x^3,y*sign*x^1
+apply 262552 sign*x^2,x^3,sign*x^4,x^5,y*x^2
+apply 2184 sign*x^2,sign*x^4,sign*x^6
+apply 2456 sign*x^2,x^3,sign*x^4,x^5,sign*x^6
+apply 327681 x^1,y*x^1,y*x^2
+apply 196609 x^1,y*x^1,y*sign*x^1
+apply 327689 x^1,sign*x^2,y*x^1,y*x^2
+apply 327705 x^1,sign*x^2,x^3,y*x^1,y*x^2
+apply 65689 x^1,sign*x^2,x^3,sign*x^4,y*x^1
+apply 65561 x^1,sign*x^2,x^3,y*x^1
+apply 196633 x^1,sign*x^2,x^3,y*x^1,y*sign*x^1
+apply 196617 x^1,sign*x^2,y*x^1,y*sign*x^1
+apply 98457 x^1,sign*x^2,x^3,sign*x^4,sign*x^8,y*x^1
+apply 327833 x^1,sign*x^2,x^3,sign*x^4,y*x^1,y*x^2
+apply 65809 x^1,x^3,x^5,y*x^1
+apply 65945 x^1,sign*x^2,x^3,sign*x^4,x^5,y*x^1
+apply 262147 x^1,sign*x^1,y*x^2
+apply 393217 x^1,y*sign*x^1,y*x^2
+finished 1000000 0.349644 98.364636 644309 351349

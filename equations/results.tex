@@ -1,0 +1,21 @@
+The 6,000-case pilot gave 2,652 exact equations without memory, 2,604 with independent search, 2,580 with shuffled messages and 2,600 with matched messages. All 3,000 pilot transfer cases failed. We proceeded at scale without changing the decision rule.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Method & Exact & Wrong answer & Abstained & Exact rate & CPU (s)\\\midrule
+Original frozen & 0 & 1,000,000 & 0 & 0.00\% & 338.43\\
+\textbf{No memory} & \textbf{438,763} & 170,214 & 391,023 & \textbf{43.88\%} & 371.03\\
+Independent & 429,139 & 212,124 & 358,737 & 42.91\% & 441.12\\
+Shuffled messages & 426,276 & 222,375 & 351,349 & 42.63\% & 437.59\\
+Matched messages & 428,632 & 213,900 & 357,468 & 42.86\% & 439.80\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The no-memory fallback recovered 158,086 A0, 153,735 B0 and 126,942 C0 equations, or 87.75\% of the 500,001 cases from the simpler families and 94.02\% of all 466,647 expressible cases. The latter is a post hoc diagnostic. Every arm scored zero on A1, B1 and C1. The no-memory fallback still returned 141,417 incorrect equations there. On 100,000 additional draws from the earlier setting, the original recovered 93,780 and every fallback recovered 93,778.
+
+\sub{6.1\quad The lone exclusive win}
+Matched messages won 3,455 cases against shuffled messages and lost 1,099. Against independent search they won 514 and lost 1,021. Against no memory they won 843 and lost 10,974. Only one case was solved exclusively by the matched variant. The three memory variants all promoted the support for that law.
+\boxnote{\textbf{Case 320,629 (zero based).} The correct link \(6x/(9+x^2)\) scored 22.4131. The independent search ranked \((7x-x^3)/(11-|x|)\) ahead of it at 21.1686. Removing that one support restored the correct answer. Adding it to the matched library caused failure.}
+This intervention traced the exclusive win to selection among existing expressions. All 843 gains over the no-memory fallback used a support also found during independent practice. We saw no evidence of a transferable expression unique to communication.
+
+\sub{6.2\quad Resource accounting}
+Each arm has a 500 process CPU-second cap including a 225-second historical charge, practice and the full shared measurement cost. The reference independent and shuffled runs exceeded it at 507.64 and 545.44 seconds. We excluded those timings and repeated all four fallback searches, delaying penalties and removing repeated empty slots. All four million predictions matched byte for byte. The table reports the optimized costs. Timing is machine-specific. Scoring, engineering and packaging are excluded.

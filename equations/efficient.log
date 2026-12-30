@@ -1,0 +1,32 @@
+Wed Dec 30 03:20:03 UTC 2026
+pilot permuted
+finished 6000 0.925813 0.775387 3892 2080
+identical
+Wed Dec 30 03:20:07 UTC 2026
+pilot aligned
+finished 6000 0.380973 0.881261 3866 2106
+identical
+Wed Dec 30 03:20:10 UTC 2026
+pilot blank
+finished 6000 0.464977 0.200958 3670 2302
+identical
+Wed Dec 30 03:20:12 UTC 2026
+pilot solo
+finished 6000 0.404515 1.530785 3855 2117
+identical
+Wed Dec 30 03:20:16 UTC 2026
+blind permuted
+finished 1000000 0.349644 98.364636 644309 351349
+identical
+Wed Dec 30 03:22:32 UTC 2026
+blind aligned
+finished 1000000 0.251558 100.673356 638190 357468
+identical
+Wed Dec 30 03:24:18 UTC 2026
+blind blank
+finished 1000000 0.209278 31.951135 604635 391023
+identical
+Wed Dec 30 03:24:52 UTC 2026
+blind solo
+finished 1000000 0.526064 101.722854 636921 358737
+identical

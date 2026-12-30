@@ -1,0 +1,70 @@
+Wed Dec 30 03:11:12 UTC 2026
+
+real	1m53.826s
+user	1m47.231s
+sys	0m6.214s
+2 0 1000000 113.432726 4342 2.32202201124e-10
+
+real	2m24.304s
+user	2m20.675s
+sys	0m3.107s
+aligned
+finished 1000000 0.3416 143.427644 638190 357468
+Wed Dec 30 03:15:30 UTC 2026
+
+real	3m28.786s
+user	3m21.090s
+sys	0m5.479s
+permuted
+finished 1000000 0.251608 206.310073 644309 351349
+Wed Dec 30 03:18:59 UTC 2026
+
+real	3m37.154s
+user	2m44.602s
+sys	0m4.174s
+solo
+finished 1000000 0.568403 168.194253 636921 358737
+Wed Dec 30 03:22:36 UTC 2026
+
+real	2m11.985s
+user	2m4.920s
+sys	0m2.114s
+blank
+finished 1000000 0.224837 126.804795 604635 391023
+Wed Dec 30 03:24:48 UTC 2026
+scored 2 1000000 cases frozen=0 blank=438763 solo=429139 permuted=426276 aligned=428632
+Wed Dec 30 03:24:51 UTC 2026
+
+real	0m19.915s
+user	0m12.572s
+sys	0m0.587s
+3 0 100000 13.13826 99457 1.432494759e-09
+
+real	0m1.469s
+user	0m0.967s
+sys	0m0.254s
+aligned
+finished 100000 0.853723 0.358093 29 514
+Wed Dec 30 03:25:12 UTC 2026
+
+real	0m0.860s
+user	0m0.701s
+sys	0m0.074s
+permuted
+finished 100000 0.582102 0.180894 32 511
+Wed Dec 30 03:25:13 UTC 2026
+
+real	0m1.200s
+user	0m0.494s
+sys	0m0.041s
+solo
+finished 100000 0.361418 0.158465 29 514
+Wed Dec 30 03:25:14 UTC 2026
+
+real	0m1.007s
+user	0m0.638s
+sys	0m0.031s
+blank
+finished 100000 0.535344 0.110373 11 532
+Wed Dec 30 03:25:15 UTC 2026
+scored 3 100000 cases frozen=93780 blank=93778 solo=93778 permuted=93778 aligned=93778

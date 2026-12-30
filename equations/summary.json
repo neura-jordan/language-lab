@@ -1,0 +1,580 @@
+{
+ "pilot": {
+  "all": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    2652,
+    2302
+   ],
+   "solo": [
+    2604,
+    2117
+   ],
+   "permuted": [
+    2580,
+    2080
+   ],
+   "aligned": [
+    2600,
+    2106
+   ],
+   "strict": 0,
+   "n": 6000,
+   "achievable": 2800,
+   "context": 5988
+  },
+  "practice families": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    2652,
+    194
+   ],
+   "solo": [
+    2604,
+    181
+   ],
+   "permuted": [
+    2580,
+    180
+   ],
+   "aligned": [
+    2600,
+    180
+   ],
+   "strict": 0,
+   "n": 3000,
+   "achievable": 2800,
+   "context": 2998
+  },
+  "transfer families": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    2108
+   ],
+   "solo": [
+    0,
+    1936
+   ],
+   "permuted": [
+    0,
+    1900
+   ],
+   "aligned": [
+    0,
+    1926
+   ],
+   "strict": 0,
+   "n": 3000,
+   "achievable": 0,
+   "context": 2990
+  },
+  "expressible": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    2652,
+    4
+   ],
+   "solo": [
+    2604,
+    3
+   ],
+   "permuted": [
+    2580,
+    3
+   ],
+   "aligned": [
+    2600,
+    3
+   ],
+   "strict": 0,
+   "n": 2800,
+   "achievable": 2800,
+   "context": 2798
+  },
+  "A0": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    953,
+    0
+   ],
+   "solo": [
+    934,
+    0
+   ],
+   "permuted": [
+    927,
+    0
+   ],
+   "aligned": [
+    933,
+    0
+   ],
+   "strict": 0,
+   "n": 1000,
+   "achievable": 1000,
+   "context": 1000
+  },
+  "B0": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    944,
+    4
+   ],
+   "solo": [
+    924,
+    3
+   ],
+   "permuted": [
+    915,
+    3
+   ],
+   "aligned": [
+    923,
+    3
+   ],
+   "strict": 0,
+   "n": 1000,
+   "achievable": 1000,
+   "context": 998
+  },
+  "C0": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    755,
+    190
+   ],
+   "solo": [
+    746,
+    178
+   ],
+   "permuted": [
+    738,
+    177
+   ],
+   "aligned": [
+    744,
+    177
+   ],
+   "strict": 0,
+   "n": 1000,
+   "achievable": 800,
+   "context": 1000
+  },
+  "A1": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    587
+   ],
+   "solo": [
+    0,
+    463
+   ],
+   "permuted": [
+    0,
+    469
+   ],
+   "aligned": [
+    0,
+    462
+   ],
+   "strict": 0,
+   "n": 1000,
+   "achievable": 0,
+   "context": 996
+  },
+  "B1": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    521
+   ],
+   "solo": [
+    0,
+    473
+   ],
+   "permuted": [
+    0,
+    431
+   ],
+   "aligned": [
+    0,
+    464
+   ],
+   "strict": 0,
+   "n": 1000,
+   "achievable": 0,
+   "context": 1000
+  },
+  "C1": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    1000
+   ],
+   "solo": [
+    0,
+    1000
+   ],
+   "permuted": [
+    0,
+    1000
+   ],
+   "aligned": [
+    0,
+    1000
+   ],
+   "strict": 0,
+   "n": 1000,
+   "achievable": 0,
+   "context": 994
+  }
+ },
+ "blind": {
+  "all": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    438763,
+    391023
+   ],
+   "solo": [
+    429139,
+    358737
+   ],
+   "permuted": [
+    426276,
+    351349
+   ],
+   "aligned": [
+    428632,
+    357468
+   ],
+   "strict": 1,
+   "n": 1000000,
+   "achievable": 466647,
+   "context": 997326
+  },
+  "practice families": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    438763,
+    32441
+   ],
+   "solo": [
+    429139,
+    29941
+   ],
+   "permuted": [
+    426276,
+    29904
+   ],
+   "aligned": [
+    428632,
+    29902
+   ],
+   "strict": 1,
+   "n": 500001,
+   "achievable": 466647,
+   "context": 499068
+  },
+  "transfer families": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    358582
+   ],
+   "solo": [
+    0,
+    328796
+   ],
+   "permuted": [
+    0,
+    321445
+   ],
+   "aligned": [
+    0,
+    327566
+   ],
+   "strict": 0,
+   "n": 499999,
+   "achievable": 0,
+   "context": 498258
+  },
+  "expressible": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    438763,
+    537
+   ],
+   "solo": [
+    429139,
+    154
+   ],
+   "permuted": [
+    426276,
+    153
+   ],
+   "aligned": [
+    428632,
+    154
+   ],
+   "strict": 1,
+   "n": 466647,
+   "achievable": 466647,
+   "context": 465714
+  },
+  "A0": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    158086,
+    1
+   ],
+   "solo": [
+    154587,
+    1
+   ],
+   "permuted": [
+    153690,
+    1
+   ],
+   "aligned": [
+    154537,
+    1
+   ],
+   "strict": 0,
+   "n": 166667,
+   "achievable": 166667,
+   "context": 166667
+  },
+  "B0": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    153735,
+    531
+   ],
+   "solo": [
+    149762,
+    149
+   ],
+   "permuted": [
+    148849,
+    148
+   ],
+   "aligned": [
+    149454,
+    149
+   ],
+   "strict": 1,
+   "n": 166667,
+   "achievable": 166667,
+   "context": 165734
+  },
+  "C0": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    126942,
+    31909
+   ],
+   "solo": [
+    124790,
+    29791
+   ],
+   "permuted": [
+    123737,
+    29755
+   ],
+   "aligned": [
+    124641,
+    29752
+   ],
+   "strict": 0,
+   "n": 166667,
+   "achievable": 133313,
+   "context": 166667
+  },
+  "A1": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    102443
+   ],
+   "solo": [
+    0,
+    80771
+   ],
+   "permuted": [
+    0,
+    81660
+   ],
+   "aligned": [
+    0,
+    80786
+   ],
+   "strict": 0,
+   "n": 166667,
+   "achievable": 0,
+   "context": 165821
+  },
+  "B1": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    89473
+   ],
+   "solo": [
+    0,
+    81359
+   ],
+   "permuted": [
+    0,
+    73119
+   ],
+   "aligned": [
+    0,
+    80114
+   ],
+   "strict": 0,
+   "n": 166666,
+   "achievable": 0,
+   "context": 166665
+  },
+  "C1": {
+   "frozen": [
+    0,
+    0
+   ],
+   "blank": [
+    0,
+    166666
+   ],
+   "solo": [
+    0,
+    166666
+   ],
+   "permuted": [
+    0,
+    166666
+   ],
+   "aligned": [
+    0,
+    166666
+   ],
+   "strict": 0,
+   "n": 166666,
+   "achievable": 0,
+   "context": 165772
+  }
+ },
+ "retention": {
+  "all": {
+   "frozen": [
+    93780,
+    0
+   ],
+   "blank": [
+    93778,
+    532
+   ],
+   "solo": [
+    93778,
+    514
+   ],
+   "permuted": [
+    93778,
+    511
+   ],
+   "aligned": [
+    93778,
+    514
+   ],
+   "strict": 0,
+   "n": 100000,
+   "achievable": 100000,
+   "context": 99617
+  },
+  "familiar": {
+   "frozen": [
+    93780,
+    0
+   ],
+   "blank": [
+    93778,
+    532
+   ],
+   "solo": [
+    93778,
+    514
+   ],
+   "permuted": [
+    93778,
+    511
+   ],
+   "aligned": [
+    93778,
+    514
+   ],
+   "strict": 0,
+   "n": 100000,
+   "achievable": 100000,
+   "context": 99617
+  }
+ }
+}

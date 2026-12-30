@@ -1,0 +1,89 @@
+trial,subset,control,n,aligned_only,control_only,net,both,neither
+pilot,all,frozen,6000,2600,0,2600,0,3400
+pilot,all,blank,6000,5,57,-52,2595,3343
+pilot,all,solo,6000,3,7,-4,2597,3393
+pilot,all,permuted,6000,24,4,20,2576,3396
+pilot,practice families,frozen,3000,2600,0,2600,0,400
+pilot,practice families,blank,3000,5,57,-52,2595,343
+pilot,practice families,solo,3000,3,7,-4,2597,393
+pilot,practice families,permuted,3000,24,4,20,2576,396
+pilot,transfer families,frozen,3000,0,0,0,0,3000
+pilot,transfer families,blank,3000,0,0,0,0,3000
+pilot,transfer families,solo,3000,0,0,0,0,3000
+pilot,transfer families,permuted,3000,0,0,0,0,3000
+pilot,expressible,frozen,2800,2600,0,2600,0,200
+pilot,expressible,blank,2800,5,57,-52,2595,143
+pilot,expressible,solo,2800,3,7,-4,2597,193
+pilot,expressible,permuted,2800,24,4,20,2576,196
+pilot,A0,frozen,1000,933,0,933,0,67
+pilot,A0,blank,1000,0,20,-20,933,47
+pilot,A0,solo,1000,0,1,-1,933,66
+pilot,A0,permuted,1000,7,1,6,926,66
+pilot,B0,frozen,1000,923,0,923,0,77
+pilot,B0,blank,1000,5,26,-21,918,51
+pilot,B0,solo,1000,2,3,-1,921,74
+pilot,B0,permuted,1000,10,2,8,913,75
+pilot,C0,frozen,1000,744,0,744,0,256
+pilot,C0,blank,1000,0,11,-11,744,245
+pilot,C0,solo,1000,1,3,-2,743,253
+pilot,C0,permuted,1000,7,1,6,737,255
+pilot,A1,frozen,1000,0,0,0,0,1000
+pilot,A1,blank,1000,0,0,0,0,1000
+pilot,A1,solo,1000,0,0,0,0,1000
+pilot,A1,permuted,1000,0,0,0,0,1000
+pilot,B1,frozen,1000,0,0,0,0,1000
+pilot,B1,blank,1000,0,0,0,0,1000
+pilot,B1,solo,1000,0,0,0,0,1000
+pilot,B1,permuted,1000,0,0,0,0,1000
+pilot,C1,frozen,1000,0,0,0,0,1000
+pilot,C1,blank,1000,0,0,0,0,1000
+pilot,C1,solo,1000,0,0,0,0,1000
+pilot,C1,permuted,1000,0,0,0,0,1000
+blind,all,frozen,1000000,428632,0,428632,0,571368
+blind,all,blank,1000000,843,10974,-10131,427789,560394
+blind,all,solo,1000000,514,1021,-507,428118,570347
+blind,all,permuted,1000000,3455,1099,2356,425177,570269
+blind,practice families,frozen,500001,428632,0,428632,0,71369
+blind,practice families,blank,500001,843,10974,-10131,427789,60395
+blind,practice families,solo,500001,514,1021,-507,428118,70348
+blind,practice families,permuted,500001,3455,1099,2356,425177,70270
+blind,transfer families,frozen,499999,0,0,0,0,499999
+blind,transfer families,blank,499999,0,0,0,0,499999
+blind,transfer families,solo,499999,0,0,0,0,499999
+blind,transfer families,permuted,499999,0,0,0,0,499999
+blind,expressible,frozen,466647,428632,0,428632,0,38015
+blind,expressible,blank,466647,843,10974,-10131,427789,27041
+blind,expressible,solo,466647,514,1021,-507,428118,36994
+blind,expressible,permuted,466647,3455,1099,2356,425177,36916
+blind,A0,frozen,166667,154537,0,154537,0,12130
+blind,A0,blank,166667,0,3549,-3549,154537,8581
+blind,A0,solo,166667,33,83,-50,154504,12047
+blind,A0,permuted,166667,937,90,847,153600,12040
+blind,B0,frozen,166667,149454,0,149454,0,17213
+blind,B0,blank,166667,843,5124,-4281,148611,12089
+blind,B0,solo,166667,469,777,-308,148985,16436
+blind,B0,permuted,166667,1448,843,605,148006,16370
+blind,C0,frozen,166667,124641,0,124641,0,42026
+blind,C0,blank,166667,0,2301,-2301,124641,39725
+blind,C0,solo,166667,12,161,-149,124629,41865
+blind,C0,permuted,166667,1070,166,904,123571,41860
+blind,A1,frozen,166667,0,0,0,0,166667
+blind,A1,blank,166667,0,0,0,0,166667
+blind,A1,solo,166667,0,0,0,0,166667
+blind,A1,permuted,166667,0,0,0,0,166667
+blind,B1,frozen,166666,0,0,0,0,166666
+blind,B1,blank,166666,0,0,0,0,166666
+blind,B1,solo,166666,0,0,0,0,166666
+blind,B1,permuted,166666,0,0,0,0,166666
+blind,C1,frozen,166666,0,0,0,0,166666
+blind,C1,blank,166666,0,0,0,0,166666
+blind,C1,solo,166666,0,0,0,0,166666
+blind,C1,permuted,166666,0,0,0,0,166666
+retention,all,frozen,100000,0,2,-2,93778,6220
+retention,all,blank,100000,0,0,0,93778,6222
+retention,all,solo,100000,0,0,0,93778,6222
+retention,all,permuted,100000,0,0,0,93778,6222
+retention,familiar,frozen,100000,0,2,-2,93778,6220
+retention,familiar,blank,100000,0,0,0,93778,6222
+retention,familiar,solo,100000,0,0,0,93778,6222
+retention,familiar,permuted,100000,0,0,0,93778,6222

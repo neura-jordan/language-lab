@@ -1,0 +1,9 @@
+states 149, transitions 268288, valid 28952, max multiplier 6561, max offset 6551, max count 102189625021179
+verified raw records 84972
+verified compressed records 84972
+shuffle accepted
+swap outcomes rejected
+move one start rejected
+duplicate start rejected
+omit last rejected
+omit bucket rejected

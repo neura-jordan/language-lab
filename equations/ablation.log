@@ -1,0 +1,11 @@
+unique zero-based row 320629
+blank selected (6*x^1)/(9+1*sign*x^3) error 22.9120895372 penalized 26.7032097769 mask 2097153
+blank+correct selected (6*x^1)/(9+1*x^2) error 18.6219992589 penalized 22.4131194986 mask 262145
+solo selected (7*x^1-1*x^3)/(11+-1*sign*x^1) error 15.7759737857 penalized 21.1686291627 mask 131089
+solo-competitor selected (6*x^1)/(9+1*x^2) error 18.6219992589 penalized 22.4131194986 mask 262145
+permuted selected (7*x^1-8*sign*x^2+29*x^3-39*sign*x^4+17*x^5)/(10) error 13.4224046979 penalized 22.3260359614 mask 409
+permuted-competitor selected (7*x^1-8*sign*x^2+29*x^3-39*sign*x^4+17*x^5)/(10) error 13.4224046979 penalized 22.3260359614 mask 409
+aligned selected (6*x^1)/(9+1*x^2) error 18.6219992589 penalized 22.4131194986 mask 262145
+aligned+131089 selected (7*x^1-1*x^3)/(11+-1*sign*x^1) error 15.7759737857 penalized 21.1686291627 mask 131089
+aligned+409 selected (7*x^1-8*sign*x^2+29*x^3-39*sign*x^4+17*x^5)/(10) error 13.4224046979 penalized 22.3260359614 mask 409
+aligned-correct selected (6*x^1)/(9+1*x^2) error 18.6219992589 penalized 22.4131194986 mask 262145

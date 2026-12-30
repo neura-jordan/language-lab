@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\Number}{01}
+\newcommand{\PaperTitle}{A sharp first-event bound for the shortcut Collatz map below 2 to the power 154}
+\newcommand{\Running}{Computational number theory}
+\usepackage{paper}
+\begin{document}
+\startpaper{A sharp first-event bound for the\\shortcut Collatz map below \(2^{154}\)}{Computational number theory}
+\heading{Abstract.}
+We study how long an orbit can avoid both a strict descent below its initial value and a state congruent to 7 modulo 8. A finite computation gives a sharp bound of 227 steps below \(2^{154}\). We describe a parity filter, two different decompositions of the surviving words and a record-by-record comparison. The searches retain \(1{,}820{,}181{,}220\) distinct starts. A single orbit attains the bound. A separate argument gives a lower bound on the number of odd inputs in any nontrivial positive cycle avoiding this residue, conditional on the finite calculation.
+
+\sub{1\quad Statement and scope}
+For a positive integer \(x\), let \(T(x)=x/2\) for even \(x\), and \(T(x)=(3x+1)/2\) for odd \(x\). Put \(x_i=T^i(x)\). Call a state with \(x_i\equiv7\pmod 8\) a \emph{mark}. With the minimum of an empty set defined as infinity, let
+\[
+  \tau(x)=\min\{i\ge0 : x_i<x\ \text{or}\ x_i\equiv7\pmod 8\}.
+\]
+\boxnote{\textbf{Computational claim 1.} For every integer \(2\le x<2^{154}\), we obtain \(\tau(x)\le227\). The maximum is exactly 227. The upper bound depends on the coverage and correctness of the computations below.}
+The inclusion of time zero matters. For example, \(x=7\) is already marked. At \(x=3\) the successive values are \(5,8,4,2\), so the first event is a descent at time 4. We classify simultaneous events as descents.
+
+\textbf{Consequence.} Induction on the starting integer shows that every positive start below \(2^{154}\) eventually reaches 1 or a mark. In the descent case apply the inductive hypothesis at the smaller state. Any nonconvergent positive orbit that avoids marks must therefore stay at or above \(2^{154}\) at every time. The number 227 bounds the first event only. Visiting a mark leaves the eventual fate of the orbit undecided.
+
+\sub{Relation to previous work}
+Yolcu, Aaronson and Heule [1, Conj.~4.13] ask whether every nonconvergent trajectory encounters this residue. The ordinary Collatz map inserts an even state after an odd step, so the skipped state cannot be a mark. A prior computational manuscript [2, Thm.~1] reports the first-event bound 185 below \(2^{129}\). We use its parity obstruction and consider a larger cutoff. We make no claim of priority or of convergence for all starts in the range.
+\clearpage
+\topline{2\quad A reduction to finite parity words}
+Put \(h=178\), \(M=2^h\), \(L=2^{154}\). Write \(v_i=x_i\bmod2\) and \(a_j=\sum_{i<j}v_i\). The two tests on a word of length \(h\) are
+\[
+ 3^{a_j}>2^j \quad(1\le j\le h),\qquad \text{no substring }111.
+\]
+We show that every start in range which fails either test has a first event by step 178.
+
+\sub{2.1\quad The first decrease in the multiplicative factor}
+From \(2x_{i+1}=3^{v_i}x_i+v_i\), summing scaled differences gives
+\[
+ \frac{2^j x_j}{3^{a_j}}=x+\sum_{i<j}\frac{v_i 2^i}{3^{a_{i+1}}}.
+\]
+Before the first failed prefix, all positive-time states exceed \(x\). At the first failure \(j\), each term with \(v_i=1\) is at most \(1/3\). Equality of the powers is impossible for \(j>0\). If \(x_j\ge x\), then
+\[
+ x\le \frac{a_j3^{a_j}}{3(2^j-3^{a_j})}.
+\]
+For each \(j\) this bound increases with the admissible odd count. Testing the largest integer \(a\) with \(3^a<2^j\) for \(1\le j\le227\) gives a maximum integer floor of 3,326, at \(j=149,a=94\). This checks a longer range than necessary. Integer iteration verifies the first decrease directly for \(2\le x\le3326\). The separate check through \(2^{16}-1\) gives maximum first-event time 18. Hence a missing multiplicative prefix cannot hide a late event.
+
+\sub{2.2\quad Why the last two positions matter}
+Three odd inputs starting at \(i\) are equivalent to a mark at \(i\). Two odd inputs require \(x_i\equiv3\pmod4\), and then \(x_{i+2}+1=9(x_i+1)/4\). This is even exactly when \(8\mid (x_i+1)\). Thus the word excludes marks through time \(h-3=175\). A surviving word still permits a first mark at 176 or 177. Both searches check these positions.
+
+\sub{2.3\quad Recovering an integer from a word}
+Adding \(2^i\) to the start preserves its first \(i\) parities and adds the odd number \(3^{a_i}\) to its state at time \(i\). Exactly one of the two lifts gives the required next bit. Induction gives a bijection between length-\(h\) words and residues modulo \(M\). The sum above yields
+\[
+  x\equiv-\sum_{i<h} v_i 2^i3^{-a_{i+1}}\pmod M .
+\]
+Every inverse exists since 3 is odd. Taking the representative in \([0,M)\) leaves at most one integer below \(L\). Neither zero nor one passes the prefix tests.
+\clearpage
+\topline{3\quad Two ways to enumerate the survivors}
+A graph state tracks the length, odd count and trailing run of ones. Append a bit precisely when both tests in Section 2 still hold. This is an acyclic graph. Let \(F(v)\) count prefixes into \(v\) and \(G(v)\) count suffixes to a terminal vertex. A forward sum from the root and a backward sum from the terminals give \(G(\mathrm{root})=30{,}536{,}642{,}251{,}142{,}347\). Each path is a word. Only vertices on complete paths matter.
+
+\sub{3.1\quad One cut per path}
+Along every complete path \(F\) is nondecreasing and \(G\) is nonincreasing. The sorted search cuts at the first edge from \(F<G\) to \(F\ge G\), grouping incoming cut edges at the same head. The bucket search cuts where \(G\) first becomes at most \(2^{25}\). Both conditions hold by the terminal vertex and fail at the root. Each cut edge \(v\to w\) gives a product of \(F(v)\) prefixes and \(G(w)\) suffixes. Products are disjoint as sets of full words because the crossing is unique.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule & Sorted search & Bucket search\\\midrule
+Groups of products & 67 & 65\\
+Prefix entries & 1,161,180,496 & 2,560,428,717\\
+Suffix entries & 774,735,853 & 1,148,361,913\\
+First step evaluated individually & 176 & 168\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{3.2\quad Enumerating a circular interval}
+The bucket program uses the negative sum in Section 2. The sorted program instead uses
+\[
+ x\equiv -1-\sum_{i<h:\,v_i=0}2^i3^{-a_i}\pmod M.
+\]
+Indeed \(2(x_{i+1}+1)=3^{v_i}(x_i+1)+(1-v_i)\). Each edge contribution depends only on the current state and bit, so the residue is the sum of one prefix contribution \(p\) and one suffix contribution \(s\), including the constant once. The allowed suffixes lie in the modular interval \([-p,L-p)\).
+
+All cut heads have depth at least 95, which exceeds 64. Suffix contributions are multiples of \(2^{64}\). The sorted program rounds the lower endpoint up to this grid, finds its insertion position and scans cyclically while the exact modular difference remains below \(L\). The interval contains exactly \(L/2^{64}\) grid points since its length is a grid multiple. The bucket program uses a power-of-two bucket width at least \(L\), inspects the bucket containing the lower endpoint and its successor modulo the array length, and checks the inequality on each candidate. No other bucket can intersect the interval. Both methods use half-open endpoints. The sorted search uses 17 leading bits for the initial position within a sorted list. The other uses up to 24 leading bits with chained lists.
+
+\snote{The product counts describe a partition of the search space. Neither computation explicitly iterates over every word or every integer below the cutoff.}
+\clearpage
+\topline{4\quad Exact comparison and sharpness}
+For \(0\le r<2^k\), the lift identity gives
+\[
+ T^k(2^k z+r)=3^{a_k(r)}z+T^k(r).
+\]
+The sorted implementation uses sixteen 11-step jumps, the bucket implementation fourteen 12-step jumps. Neither skips a possible first event after the filter. They then use single steps, giving priority to descent. Modular arithmetic is confined to finding the start. Trajectory evaluation uses integer limbs with runtime checks on their range. For instance, in the 12-bit version, the high part is below \(2^{115}\) before a jump. After removing twelve bits the high multiplier is at most \(3^{12}<2^{20}\), leaving room in 128 bits for the carry. The 11-bit version propagates carries across three 64-bit limbs.
+
+\sub{4.1\quad Matching the individual records}
+A comparison of counts or sums alone could conceal a substitution. Instead, rank all admissible length-154 prefixes lexicographically, counting legal continuations of the zero child whenever a one is taken. The root has \(102{,}189{,}625{,}021{,}179\) prefixes. A rank identifies one start by lifting. Encode the event by \(2(\tau-176)+m\), with \(m=1\) for a strictly earlier mark, and 0 for descent. A time outside \([176,227]\) aborts the program.
+
+Ranks use 47 bits and event codes use seven. Split by the high bits of the combined key, sort in each of 744 nonempty buckets and reject any repeated rank. The first sequence is stored as reversible gaps and decoded against the second sequence through its exact end. The two newly instrumented runs agree on all records.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule Outcome & Starts\\\midrule
+Descent first or simultaneous & 1,148,784,497\\
+Mark strictly first & 671,396,723\\
+\textbf{Total retained} & \textbf{1,820,181,220}\\
+Discrepant records & 0\\
+First event at time 227 & 1\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{4.2\quad A direct lower bound}
+\boxnote{\(\begin{aligned}
+x&=18036704979179144096564266446334569840667262971,\\
+T^{227}(x)&=14147757621639963985471596756285867968416817537.
+\end{aligned}\)}
+Integer iteration from time zero finds no mark or descent through step 226. The smallest of the states at times 1 through 226 is
+\(20291293101576537108634799752126391070750670843\).
+The displayed terminal state is smaller than \(x\). This witness alone rules out 226. The upper bound follows only if the reduction and enumeration above are correct.
+\clearpage
+\topline{5\quad A conditional consequence for cycles}
+\boxnote{\textbf{Claim 2, conditional on Claim 1.} Every nontrivial positive cycle of the shortcut map avoiding \(7\bmod8\) has at least
+\(33{,}090{,}096{,}406{,}613{,}735{,}079{,}145{,}986{,}301{,}633\)
+odd inputs per least period.}
+Take the least element of such a cycle. Claim 1 gives a lower bound \(B=2^{154}\) on every state. This is the only dependence on the first-event search. We now bound a weighted sum of reciprocals, building on the reciprocal-sum strategy of [2].
+
+\sub{5.1\quad Positive differences}
+Let \(h'=188,\ R=998837/10^6,\ C=1+1/(3B),\ D=RC<1\). For each state write
+\[
+ A(x)=\max_{0\le i<h'}D^i/x_i,\qquad P(x)=A(x)-D A(Tx).
+\]
+The second maximum after scaling covers indices 1 through \(h'\). If \(P(x)>0\), then \(A(x)=1/x\). Since \(x_i\le C^i3^{a_i}x/2^i\), it follows that
+\[
+ xP(x)\le\min_{1\le i\le h'}\left(1-\frac{(2R)^i}{3^{a_i}}\right).
+\]
+Start with \(w=W=2^{48}\). At each prefix replace \(w\) by the smaller of itself and \(W-\lfloor W(2R)^i/3^{a_i}\rfloor\). This rounds upwards. Drop nonpositive weights and third consecutive ones. Merging by odd count, trailing run and weight gives \(904{,}832{,}935{,}058{,}985{,}047\) positive-weight words at depth 188.
+
+\sub{5.2\quad A bound common to all continuations}
+For each prefix of length \(i\) let \(u\) be its representative in \([B,B+2^i)\). Its children are \(u\) and \(u+2^i\). Their states at step \(i\) differ by \(3^{a_i}\). Retain \(j=T^i(u)\bmod1024\) and a lower bound \(e\) on \(u-B\). Initially both are zero.
+
+For each lift \(y\in\{j,j+1024\}\), use the pair \(y,y+3^{a_i}\) modulo 2048. Their parities assign the two children. The respective images under \(T\) modulo 1024 give their next stored states. The lower child keeps \(e\). For the upper one round \(e+2^i\) down to the available grid. Start with zero and at each \(i\ge144\) add \(2^i\) and \(2^i+2^{i-1}\) to the grid.
+
+Compute backward, summing the two child bounds for each lift and taking the larger sum. A discarded child contributes zero. The actual lift is included, and dropping consistency between subsequent choices only increases this upper bound. This gives an induction on the remaining length. A pair of actual children is bounded by one candidate sum, and that sum is bounded by the stored maximum. The root retains \(j=0\) since \(1024\mid B\).
+\clearpage
+\topline{6\quad Closing the cycle calculation}
+\sub{6.1\quad Leaf cost, including the infinite tail}
+A leaf covers \(u+n2^{h'}\), \(n\ge0\). In \(2^t\le n<2^{t+1}\), distinct \(n\)'s determine distinct next \(t\) bits by lifting. Each state occurs only once in a least period. If \(f_t\) counts length-\(t\) words without 111, then
+\(\sum f_t z^t=(1+z+z^2)/(1-z-z^2-z^3)\), so \(\sum f_t/2^t=14\). Ignoring triples across the boundary only enlarges this bound. Charge each leaf in units \(1/(BW)\) by
+\[
+ \left\lceil\frac{wB}{B+e}\right\rceil+
+ \left\lceil\frac{14wB}{2^{h'}}\right\rceil .
+\]
+The terms cover \(n=0\) and \(n>0\) respectively. The full word count times the largest leaf charge is below \(2^{128}\). Two implementations give root \(J=1990860054272805171220274017\). Over a least period, \((1-D)\sum A=\sum P\le J/(BW)\).
+
+\sub{6.2\quad Nineteen consecutive states}
+In each 19-state block let \(s_i=3^{a_i}/2^i\) and choose \(j\) minimizing \(s_j\) on indices 0 to 18. Write \(x_i=x_0s_i e_i\) with \(1\le e_i\le C^{18}\). Then \(a_i-a_j\ge\lceil(i-j)\log_3 2\rceil\), so
+\[
+ \frac1{x_i}\le \frac{C^{18}}{x_j}\,u(i-j),\qquad u(k)=2^k/3^{\lceil k\log_3 2\rceil}.
+\]
+Enumerating the 19 choices of \(j\) gives \(\max_j\sum_{i=0}^{18}u(i-j)=3130233/262144\) by integer comparisons. Also \(1/x_j\le D^{-18} A(x_0)\). Summing over cyclic blocks counts each reciprocal 19 times. Write \(H=\sum1/x=E+O\) by parity. Invariance gives \(H\le2E+2O/3\), hence
+\[
+ O\le\tfrac34 H\le\frac{3}{4\cdot19 R^{18}}\frac{3130233}{262144}\frac{J}{BW(1-D)} .
+\]
+\sub{6.3\quad Integer separation}
+For period \(K\) and odd count \(q\), multiply the step ratios to get \(0<3\Lambda(K,q)=3(K\log 2-q\log3)=3\sum_{\rm odd}\log(1+1/(3x))\le O\).
+Use the integer basis
+\[
+\begin{aligned}
+X&=(48990081983756197385284444567964,30909300353456794322249794127927),\\
+Y&=(3456479965974452268626125476129,2180796053156940756896192173706).
+\end{aligned}
+\]
+Its determinant is one. In units \(10^{-41}\), \(O\le12818674256\), \(3\Lambda(X)\ge14001192981\), and \(3\Lambda(Y)\le-5739709593\). For \((K,q)=aX+bY\), if \(a\le0\) then \(b>0\) by \(q>0\), contradicting \(\Lambda>0\). If \(b\le0\) then \(3\Lambda\ge3\Lambda(X)>O\). Thus \(a,b\ge1\) and \(q\ge X_2+Y_2\), as claimed.
+\clearpage
+\topline{7\quad Replication and limits}
+\sub{7.1\quad What a reader can check}
+The companion archive contains the two search implementations, their tables, the comparator, an independent decoder, the full trajectory of the witness and two calculations of the conditional cycle bound. Exact logarithm intervals follow from
+\[
+ \log\frac{1+z}{1-z}=2\sum_{k=0}^{m-1}\frac{z^{2k+1}}{2k+1}+\epsilon,\qquad
+ 0\le\epsilon\le\frac{2z^{2m+1}}{(2m+1)(1-z^2)}\quad(0<z<1).
+\]
+The programs use rational arithmetic for the separation inequalities. They differ in how they decompose the logarithms and evaluate the recurrence.
+
+\textbf{Short check.} In a fresh extraction run \code{bash quick.sh}. This verifies the manifest, small starts, recorded counts, selected trajectories and deliberate corruptions. It also recomputes the cycle bound twice. It cannot establish coverage of the full range from saved summaries.
+
+\textbf{Full check.} Run \code{bash full.sh} from another extraction on 64-bit little-endian Linux with GNU tools, C++17, OpenMP, GMP and Python 3. Keep assertions enabled. Allow at least 18 GB of free temporary space. The script regenerates the two streams and compares every record. Large intermediate files are omitted.
+
+\sub{7.2\quad What could still be wrong}
+\input{replay-note.tex}
+The primary risk is an omission shared by both searches. A referee should first rederive the prefix exclusion and each cut, then verify the sign, wraparound and equality conventions in the residue joins. The tests of the comparison detected all five injected faults, including a swap preserving category totals. Among 524,288 structured starts, ignoring times 176 and 177 changed twelve event times. These tests target specific mistakes and cannot certify every program path.
+
+The cycle calculation has its own risks. Review the paired lift, offset rounding and tail sum independently of the first-event code. Neither claim excludes larger cycles or divergent trajectories avoiding the residue. Neither deals with convergence beyond a mark.
+
+\sub{References and provenance}
+{\small [1] E. Yolcu, S. Aaronson and M. J. H. Heule. \urltxt{https://emreyolcu.com/research/rewriting-collatz.pdf}{An Automated Approach to the Collatz Conjecture}. Section 4.5, Conjecture 4.13.\par
+[2] freelan\_lab. \urltxt{https://rstation.ai/problems/collatz/papers/186/v2}{Nonconvergent Collatz orbits that avoid 7 modulo 8 lie above \(2^{129}\)}. rStation manuscript 186, version 2, 23 November 2026. Theorems 1 and 3.\par}
+\authors
+\end{document}

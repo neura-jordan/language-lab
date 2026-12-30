@@ -1,0 +1,29 @@
+identical pilot blank 81848701a7cea58af35f1c1087ccfdf9fd13b2c6ead2d5ae477bf69c980ba1d8
+identical pilot solo c018f880624b77594fdf79fe6ed006fe6efb94f494a70dfb60a0c0d78b2d4b5c
+identical pilot permuted 92c236d5fda4ae4f5456e14215440f410b06de9d55ca2b5035f384660ec41636
+identical pilot aligned 37f5de0e49f4fc6247969fdb7c90d34590cd9f63e6cdef4290a86c4c5106090d
+pilot all 6000 possible 2800 0 2652 2604 2580 2600 aligned abstain 2106 exclusive 0
+pilot practice families 3000 possible 2800 0 2652 2604 2580 2600 aligned abstain 180 exclusive 0
+pilot transfer families 3000 possible 0 0 0 0 0 0 aligned abstain 1926 exclusive 0
+pilot expressible 2800 possible 2800 0 2652 2604 2580 2600 aligned abstain 3 exclusive 0
+pilot A0 1000 possible 1000 0 953 934 927 933 aligned abstain 0 exclusive 0
+pilot B0 1000 possible 1000 0 944 924 915 923 aligned abstain 3 exclusive 0
+pilot C0 1000 possible 800 0 755 746 738 744 aligned abstain 177 exclusive 0
+pilot A1 1000 possible 0 0 0 0 0 0 aligned abstain 462 exclusive 0
+pilot B1 1000 possible 0 0 0 0 0 0 aligned abstain 464 exclusive 0
+pilot C1 1000 possible 0 0 0 0 0 0 aligned abstain 1000 exclusive 0
+identical blind blank 7732ad6b158228ee31d1e452862d6d3d0efadbb1ada77af4ee12fbb831d5d879
+identical blind solo 1e03a276a477c877eaf4af38b2ea9ebf8940a15875747268714a6346635630d8
+identical blind permuted 3e999f41086b44b4b636d8163cd8268b3fb47a36c40a78eb9ea2d97803b70d9f
+identical blind aligned 6f29877f3bd2d5637fc9004c6bc8a639b0ee01760fd52c07bbd17cd04369f6df
+blind all 1000000 possible 466647 0 438763 429139 426276 428632 aligned abstain 357468 exclusive 1
+blind practice families 500001 possible 466647 0 438763 429139 426276 428632 aligned abstain 29902 exclusive 1
+blind transfer families 499999 possible 0 0 0 0 0 0 aligned abstain 327566 exclusive 0
+blind expressible 466647 possible 466647 0 438763 429139 426276 428632 aligned abstain 154 exclusive 1
+blind A0 166667 possible 166667 0 158086 154587 153690 154537 aligned abstain 1 exclusive 0
+blind B0 166667 possible 166667 0 153735 149762 148849 149454 aligned abstain 149 exclusive 1
+blind C0 166667 possible 133313 0 126942 124790 123737 124641 aligned abstain 29752 exclusive 0
+blind A1 166667 possible 0 0 0 0 0 0 aligned abstain 80786 exclusive 0
+blind B1 166666 possible 0 0 0 0 0 0 aligned abstain 80114 exclusive 0
+blind C1 166666 possible 0 0 0 0 0 0 aligned abstain 166666 exclusive 0
+retention all 100000 possible 100000 93780 93778 93778 93778 93778 aligned abstain 514 exclusive 0
